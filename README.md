@@ -31,4 +31,4 @@ JSON and Bootstrap/
 
 ## How to Run
 
-Open `home.html` in any modern browser — no build step or server required.
+Open `home.html` in any modern browser, no build step or server required.

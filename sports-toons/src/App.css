@@ -1,0 +1,287 @@
+/* ── App Shell ─────────────────────────────────────────────── */
+.app {
+  position: relative;
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at 15% 40%, rgba(255, 107, 53, 0.12) 0%, transparent 55%),
+    radial-gradient(ellipse at 85% 15%, rgba(0, 212, 255, 0.10) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 90%, rgba(168, 85, 247, 0.09) 0%, transparent 55%),
+    #07091a;
+  padding: 0 24px 48px;
+  overflow: hidden;
+}
+
+/* ── Ambient orbs (decorative, behind everything) ─────────── */
+.bg-orbs { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
+
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.18;
+  animation: drift 12s ease-in-out infinite alternate;
+}
+.orb-1 {
+  width: 500px; height: 500px;
+  background: #FF6B35;
+  top: -120px; left: -100px;
+  animation-duration: 14s;
+}
+.orb-2 {
+  width: 420px; height: 420px;
+  background: #00D4FF;
+  top: 30%; right: -80px;
+  animation-duration: 10s;
+  animation-delay: -5s;
+}
+.orb-3 {
+  width: 380px; height: 380px;
+  background: #A855F7;
+  bottom: -80px; left: 35%;
+  animation-duration: 16s;
+  animation-delay: -8s;
+}
+
+@keyframes drift {
+  from { transform: translate(0, 0) scale(1); }
+  to   { transform: translate(30px, 20px) scale(1.08); }
+}
+
+/* ── Hero Header ────────────────────────────────────────────── */
+.hero {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  padding: 64px 0 40px;
+}
+
+.league-tag {
+  display: inline-block;
+  font-family: 'Rajdhani', sans-serif;
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 4px;
+  color: rgba(200, 205, 232, 0.5);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 100px;
+  padding: 4px 16px;
+  margin-bottom: 20px;
+  backdrop-filter: blur(8px);
+}
+
+.hero-title {
+  font-family: 'Bebas Neue', sans-serif;
+  line-height: 0.88;
+  letter-spacing: 4px;
+  margin-bottom: 16px;
+}
+
+.line-1 {
+  display: block;
+  font-size: clamp(72px, 12vw, 140px);
+  color: #fff;
+}
+
+.line-2 {
+  display: block;
+  font-size: clamp(52px, 9vw, 108px);
+  /* liquid shimmer gradient */
+  background: linear-gradient(135deg, #FF6B35 0%, #FF3366 30%, #A855F7 60%, #00D4FF 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hero-sub {
+  font-family: 'Rajdhani', sans-serif;
+  font-weight: 600;
+  font-size: 16px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: rgba(200, 205, 232, 0.55);
+  margin-bottom: 32px;
+}
+
+.divider {
+  width: 80px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+  margin: 0 auto;
+}
+
+/* ── Card Grid ──────────────────────────────────────────────── */
+.grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 24px;
+  max-width: 1300px;
+  margin: 0 auto;
+}
+
+/* ── Image Card Component ───────────────────────────────────── */
+.card {
+  --accent: #FF6B35;
+  animation: fadeUp 0.6s ease both;
+}
+
+.card:nth-child(1) { animation-delay: 0.05s; }
+.card:nth-child(2) { animation-delay: 0.10s; }
+.card:nth-child(3) { animation-delay: 0.15s; }
+.card:nth-child(4) { animation-delay: 0.20s; }
+.card:nth-child(5) { animation-delay: 0.25s; }
+.card:nth-child(6) { animation-delay: 0.30s; }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(28px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.card-glass {
+  position: relative;
+  background: var(--glass);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--glass-border);
+  border-radius: 24px;
+  overflow: hidden;
+  padding: 24px 20px 20px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+  cursor: default;
+}
+
+/* Accent top-edge line */
+.card-glass::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 10%; right: 10%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  opacity: 0.6;
+}
+
+/* Subtle accent glow bottom-right */
+.card-glass::after {
+  content: '';
+  position: absolute;
+  bottom: -40px; right: -40px;
+  width: 120px; height: 120px;
+  background: var(--accent);
+  border-radius: 50%;
+  filter: blur(50px);
+  opacity: 0.12;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.card-glass:hover {
+  transform: translateY(-8px);
+  border-color: color-mix(in srgb, var(--accent) 35%, var(--glass-border));
+  box-shadow:
+    0 20px 60px rgba(0, 0, 0, 0.4),
+    0 0 0 1px color-mix(in srgb, var(--accent) 20%, transparent),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.card-glass:hover::after {
+  opacity: 0.25;
+}
+
+/* ── Sport Badge ────────────────────────────────────────────── */
+.sport-badge {
+  display: inline-block;
+  font-family: 'Rajdhani', sans-serif;
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 15%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
+  border-radius: 100px;
+  padding: 3px 12px;
+  margin-bottom: 12px;
+}
+
+/* ── Pokemon Image ──────────────────────────────────────────── */
+.img-wrapper {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 200px;
+  margin-bottom: 16px;
+}
+
+.glow-ring {
+  position: absolute;
+  width: 160px; height: 160px;
+  background: radial-gradient(circle, color-mix(in srgb, var(--accent) 25%, transparent) 0%, transparent 70%);
+  border-radius: 50%;
+  animation: pulse 3s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 0.4; transform: scale(1); }
+  50%       { opacity: 0.7; transform: scale(1.1); }
+}
+
+.pokemon-img {
+  position: relative;
+  z-index: 1;
+  object-fit: contain;
+  max-height: 190px;
+  filter: drop-shadow(0 8px 20px color-mix(in srgb, var(--accent) 35%, transparent));
+  animation: float 4s ease-in-out infinite;
+  transition: filter 0.3s ease;
+}
+
+.card-glass:hover .pokemon-img {
+  filter: drop-shadow(0 12px 30px color-mix(in srgb, var(--accent) 55%, transparent));
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-8px); }
+}
+
+/* ── Card Footer ─────────────────────────────────────────────── */
+.card-footer {
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  padding-top: 14px;
+}
+
+.poke-name {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 28px;
+  letter-spacing: 2px;
+  color: #fff;
+  margin-bottom: 4px;
+}
+
+.poke-stat {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  color: rgba(200, 205, 232, 0.45);
+  text-transform: uppercase;
+}
+
+/* ── Footer ──────────────────────────────────────────────────── */
+.footer {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  padding: 48px 0 0;
+  font-size: 13px;
+  letter-spacing: 1px;
+  color: rgba(200, 205, 232, 0.3);
+}
+
+/* ── Responsive ──────────────────────────────────────────────── */
+@media (max-width: 640px) {
+  .hero { padding: 40px 0 28px; }
+  .grid { gap: 16px; }
+}
